@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Polygon bridge keep tokens backed 1:1?</title>
+<meta name="description" content="How does the Polygon bridge keep tokens backed 1:1? It locks supported tokens on Ethereum, mints matching tokens on Polygon, then checks burns before release.">
+<link rel="canonical" href="https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#eef0e2">
+<meta name="author" content="Blockchain Today Editorial"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Blockchain Today">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Polygon bridge: How one locked token backs each Polygon token">
+<meta property="og:description" content="How does the Polygon bridge keep tokens backed 1:1? It locks supported tokens on Ethereum, mints matching tokens on Polygon, then checks burns before release.">
+<meta property="og:url" content="https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/">
+<meta property="og:image" content="https://cryptoupdatesdaily.github.io/assets/covers/polygon-bridge-how-one-locked-token-backs-each-polygon-token-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Polygon bridge: How one locked token backs each Polygon token"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Polygon bridge: How one locked token backs each Polygon token">
+<meta name="twitter:description" content="How does the Polygon bridge keep tokens backed 1:1? It locks supported tokens on Ethereum, mints matching tokens on Polygon, then checks burns before release.">
+<meta property="article:published_time" content="2026-11-30T23:47:35+00:00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/s44e7e55832.css">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Blockchain Today" href="/feed.xml"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cryptoupdatesdaily.github.io/#org",
+      "name": "Blockchain Today",
+      "url": "https://cryptoupdatesdaily.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://cryptoupdatesdaily.github.io/assets/apple-touch-icon.png"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://cryptoupdatesdaily.github.io/assets/og.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "publishingPrinciples": "https://cryptoupdatesdaily.github.io/editorial-standards/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cryptoupdatesdaily.github.io/#website",
+      "name": "Blockchain Today",
+      "url": "https://cryptoupdatesdaily.github.io/",
+      "publisher": {
+        "@id": "https://cryptoupdatesdaily.github.io/#org"
+      },
+      "inLanguage": "en",
+      "description": "Blockchain Today reports crypto news on Bitcoin, Ethereum, DeFi, stablecoins, exchanges, regulation and network upgrades, with analysis of what changed."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/#webpage",
+      "url": "https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/",
+      "name": "How does Polygon bridge keep tokens backed 1:1?",
+      "isPartOf": {
+        "@id": "https://cryptoupdatesdaily.github.io/#website"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/#article",
+      "headline": "Polygon bridge: How one locked token backs each Polygon token",
+      "isAccessibleForFree": true,
+      "description": "How does the Polygon bridge keep tokens backed 1:1? It locks supported tokens on Ethereum, mints matching tokens on Polygon, then checks burns before release.",
+      "datePublished": "2026-11-30T23:47:35+00:00",
+      "dateModified": "2026-11-30T23:47:35+00:00",
+      "url": "https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/",
+      "mainEntityOfPage": {
+        "@id": "https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/#webpage"
+      },
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://cryptoupdatesdaily.github.io/#org"
+      },
+      "publisher": {
+        "@id": "https://cryptoupdatesdaily.github.io/#org"
+      },
+      "wordCount": 719,
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://cryptoupdatesdaily.github.io/assets/covers/polygon-bridge-how-one-locked-token-backs-each-polygon-token-16x9.jpg",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://cryptoupdatesdaily.github.io/assets/covers/polygon-bridge-how-one-locked-token-backs-each-polygon-token-4x3.jpg",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://cryptoupdatesdaily.github.io/assets/covers/polygon-bridge-how-one-locked-token-backs-each-polygon-token-1x1.jpg",
+          "width": 1200,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptoupdatesdaily.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Polygon bridge: How one locked token backs each Polygon token",
+          "item": "https://cryptoupdatesdaily.github.io/polygon-bridge-how-one-locked-token-backs-each-polygon-token/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="post">
+<a class="s31a6c7f" href="#main">Skip to main content</a>
+<header class="s19292dd">
+  <div class="se14e8d7 s07b4e6b">
+    <a class="scccb3e6" href="/">Blockchain Today</a>
+    <p class="s647ee2f">Crypto markets, protocols and policy</p>
+  </div>
+</header>
+
+<main id="main">
+<div class="se14e8d7 s74294bb">
+  <article class="s379105e s107e6ac">
+    <header class="sc6029c8">
+      <h1 class="sa53cb78">Polygon bridge: How one locked token backs each Polygon token</h1>
+<p class="s09d4746">How does the Polygon bridge keep tokens backed 1:1? It locks supported tokens on Ethereum, mints matching tokens on Polygon, then checks burns before release.</p>      <p class="s65e8bee"><span>By Blockchain Today Editorial</span><time datetime="2026-11-30T23:47:35+00:00">Nov 30, 2026 · 23:47 UTC</time><span>4 min read</span></p>
+    </header>
+<img fetchpriority="high" class="s4b290c8 se05b9c5" src="/assets/covers/polygon-bridge-how-one-locked-token-backs-each-polygon-token.jpg" alt="Polygon bridge: How one locked token backs each Polygon token" width="1200" height="630">    <div class="sf9a9063"><p>Polygon bridge keeps supported tokens backed 1:1 by locking them in an Ethereum predicate contract before minting the same amount on Polygon PoS; withdrawals burn the Polygon tokens before the locked Ethereum tokens can be released. This accounting applies to mapped assets using this bridge route, and the token’s market price can still move independently.</p>
+<h2>How does the Polygon bridge match Ethereum locks to Polygon supply?</h2>
+<p>A deposit starts when RootChainManager receives the transfer request and calls the relevant predicate. For a standard ERC-20 deposit, ERC20Predicate locks the Ethereum tokens. RootChainManager also sends a message through StateSender, which emits an event for Polygon’s state-sync process.</p>
+<p>Heimdall validators relay the deposit message, and Bor processes it on Polygon PoS. ChildChainManager then calls the mapped child token’s deposit function, minting the matching amount to the recipient. Only ChildChainManager has mint authority on those mapped child tokens, so a user cannot create extra bridge tokens by calling the token contract directly.</p>
+<p>For a withdrawal, the sequence reverses. The holder burns the child tokens on Polygon; that reduces Polygon supply before any Ethereum tokens are released. Heimdall validators submit checkpoints of Polygon blocks to the RootChain contract on Ethereum. The withdrawing user then provides proof that the burn appeared in a checkpointed block.</p>
+<p>RootChainManager checks the proof and records the processed exit’s hash in <strong>processedExits</strong>. That record is a replay guard: the same proven burn cannot be used for a second release. Once the exit passes, the relevant predicate releases the corresponding locked tokens on Ethereum.</p>
+<p>The contract sequence and roles are described in <a href="https://reports.chainsecurity.com/Polygon/ChainSecurity_Polygon_PoSPortal_Audit.pdf" rel="nofollow noopener">ChainSecurity’s audit of Polygon’s PoS Portal</a>. For a practical overview of the Polygon bridge, <a href="https://polygonbridge.co" rel="noopener">Polygon bridge</a> covers the asset-transfer question and helps readers understand the route they are using.</p>
+<h2>What happens to 100 USDC during a deposit and withdrawal?</h2>
+<p>Say you deposit 100 USDC from Ethereum to Polygon PoS through a supported mapping. The same 100 USDC that sat in your Ethereum wallet is now locked in ERC20Predicate. After the state-sync message is processed, 100 mapped child USDC are minted to your Polygon address.</p>
+<p>Before the transfer, you had 100 USDC available on Ethereum and none of that deposit on Polygon. After it, the Ethereum balance is down by 100, the predicate holds 100, and your Polygon address holds 100 child tokens. The location and representation changed; the paired amount did not.</p>
+<p>When you withdraw, those 100 child tokens are burned first. Polygon supply for your balance falls to zero while the 100 Ethereum USDC remain locked. After the burn is included in a checkpoint and the proof is accepted, ERC20Predicate releases 100 USDC to the Ethereum recipient. The same amount ends up back on Ethereum, and the used-exit record prevents that burn proof from paying twice.</p>
+<p>This bridge to Polygon relies on linked contract actions across two chains, so a transfer is not one atomic transaction. A deposit message must be relayed and processed; a withdrawal must wait for a checkpoint and a valid exit proof. The accounting matches quantities, while those separate steps explain why completion times can differ by direction.</p>
+<h2>What happens to backing if Polygon validators misbehave?</h2>
+<p>Polygon validators produce the checkpoints used to prove Polygon activity on Ethereum. The withdrawal flow requires a burn proof tied to a checkpoint, and RootChainManager’s processedExits record prevents a previously accepted proof from authorizing another release. The design therefore depends on the checkpoint and proof checks as well as the Ethereum escrow.</p>
+<p>For users, the trade-off is that a return transfer involves more verification steps than a simple token transfer within one chain. The key signals to follow are whether the Polygon burn is included in a checkpoint and whether the exit has been processed on Ethereum.</p>
+<h2>Is USDC.e the same as native USDC?</h2>
+<p>No. USDC.e is a bridged representation associated with USDC locked on Ethereum, while native USDC is issued on Polygon itself. They may both be called USDC in an app, but they are different token contracts with different issuance and backing arrangements. Check the token contract and the route used before treating balances as interchangeable.</p>
+<h2>Related</h2>
+<ul>
+<li>Deposits lock supported Ethereum tokens before matching tokens are minted on Polygon.</li>
+<li>Withdrawals burn Polygon tokens, require a checkpointed burn proof, and release the matching Ethereum tokens once.</li>
+<li>Bridged USDC and native USDC are distinct token representations.</li>
+</ul></div>
+  </article>
+  <aside class="see7e92e" aria-labelledby="related-head">
+    <h2 class="sf23ebae" id="related-head">Related coverage</h2>
+    <ul class="s129aec6">
+<li class="s3d62fab"><a href="/bitcoin-slips-below-60-000-as-asian-tech-stocks-rebound/">Bitcoin slips below $60,000 as Asian tech stocks rebound</a></li><li class="s3d62fab"><a href="/do-crypto-transfer-fees-come-out-of-the-amount-sent-on-wallets/">Do Crypto Transfer Fees Come Out of the Amount Sent on Wallets?</a></li><li class="s3d62fab"><a href="/eu-proposal-extends-russia-sanctions-to-crypto-networks/">EU proposal extends Russia sanctions to crypto networks</a></li><li class="s3d62fab"><a href="/how-to-bridge-eth-to-zksync-era-confirm-the-deposit/">How to bridge ETH to zkSync Era: Confirm the deposit</a></li>    </ul>
+  </aside>
+</div>
+</main>
+
+<footer class="s5a68ed8">
+  <div class="se14e8d7 s4440258">
+    <p class="sfdf0dff">Blockchain Today</p>
+    <nav class="se7b795c" aria-label="Site">
+      <ul>
+<li><a href="/">Home</a></li><li><a href="/privacy/">Privacy &amp; terms</a></li><li><a href="/archive/">All articles</a></li><li><a href="/about/">About</a></li><li><a href="/editorial-standards/">Editorial standards</a></li>      </ul>
+    </nav>
+    <p class="s41adf71">Independent crypto coverage, for information only.</p>
+    <p class="s348afa8">© 2026 Blockchain Today</p>
+  </div>
+</footer>
+</body>
+</html>
