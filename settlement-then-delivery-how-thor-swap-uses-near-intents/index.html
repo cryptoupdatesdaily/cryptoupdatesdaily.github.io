@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does THOR Swap Use NEAR Intents for Swaps?</title>
+<meta name="description" content="How THOR Swap executes a swap through NEAR Intents: solvers quote via the Message Bus, the Verifier settles balances, and a bridge delivers the output.">
+<link rel="canonical" href="https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#eef0e2">
+<meta name="author" content="Blockchain Today Editorial"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Blockchain Today">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Settlement, Then Delivery: How THOR Swap Uses NEAR Intents">
+<meta property="og:description" content="How THOR Swap executes a swap through NEAR Intents: solvers quote via the Message Bus, the Verifier settles balances, and a bridge delivers the output.">
+<meta property="og:url" content="https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/">
+<meta property="og:image" content="https://cryptoupdatesdaily.github.io/assets/covers/settlement-then-delivery-how-thor-swap-uses-near-intents-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Settlement, Then Delivery: How THOR Swap Uses NEAR Intents"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Settlement, Then Delivery: How THOR Swap Uses NEAR Intents">
+<meta name="twitter:description" content="How THOR Swap executes a swap through NEAR Intents: solvers quote via the Message Bus, the Verifier settles balances, and a bridge delivers the output.">
+<meta property="article:published_time" content="2026-12-06T09:37:42+00:00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/s44e7e55832.css">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Blockchain Today" href="/feed.xml"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cryptoupdatesdaily.github.io/#org",
+      "name": "Blockchain Today",
+      "url": "https://cryptoupdatesdaily.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://cryptoupdatesdaily.github.io/assets/apple-touch-icon.png"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://cryptoupdatesdaily.github.io/assets/og.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "publishingPrinciples": "https://cryptoupdatesdaily.github.io/editorial-standards/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cryptoupdatesdaily.github.io/#website",
+      "name": "Blockchain Today",
+      "url": "https://cryptoupdatesdaily.github.io/",
+      "publisher": {
+        "@id": "https://cryptoupdatesdaily.github.io/#org"
+      },
+      "inLanguage": "en",
+      "description": "Blockchain Today reports crypto news on Bitcoin, Ethereum, DeFi, stablecoins, exchanges, regulation and network upgrades, with analysis of what changed."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/#webpage",
+      "url": "https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/",
+      "name": "How Does THOR Swap Use NEAR Intents for Swaps?",
+      "isPartOf": {
+        "@id": "https://cryptoupdatesdaily.github.io/#website"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/#article",
+      "headline": "Settlement, Then Delivery: How THOR Swap Uses NEAR Intents",
+      "isAccessibleForFree": true,
+      "description": "How THOR Swap executes a swap through NEAR Intents: solvers quote via the Message Bus, the Verifier settles balances, and a bridge delivers the output.",
+      "datePublished": "2026-12-06T09:37:42+00:00",
+      "dateModified": "2026-12-06T09:37:42+00:00",
+      "url": "https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/",
+      "mainEntityOfPage": {
+        "@id": "https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/#webpage"
+      },
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://cryptoupdatesdaily.github.io/#org"
+      },
+      "publisher": {
+        "@id": "https://cryptoupdatesdaily.github.io/#org"
+      },
+      "wordCount": 746,
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://cryptoupdatesdaily.github.io/assets/covers/settlement-then-delivery-how-thor-swap-uses-near-intents-16x9.jpg",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://cryptoupdatesdaily.github.io/assets/covers/settlement-then-delivery-how-thor-swap-uses-near-intents-4x3.jpg",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://cryptoupdatesdaily.github.io/assets/covers/settlement-then-delivery-how-thor-swap-uses-near-intents-1x1.jpg",
+          "width": 1200,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptoupdatesdaily.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Settlement, Then Delivery: How THOR Swap Uses NEAR Intents",
+          "item": "https://cryptoupdatesdaily.github.io/settlement-then-delivery-how-thor-swap-uses-near-intents/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="post">
+<a class="s31a6c7f" href="#main">Skip to main content</a>
+<header class="s19292dd">
+  <div class="se14e8d7 s07b4e6b">
+    <a class="scccb3e6" href="/">Blockchain Today</a>
+    <p class="s647ee2f">Crypto markets, protocols and policy</p>
+  </div>
+</header>
+
+<main id="main">
+<div class="se14e8d7 s74294bb">
+  <article class="s379105e s107e6ac">
+    <header class="sc6029c8">
+      <h1 class="sa53cb78">Settlement, Then Delivery: How THOR Swap Uses NEAR Intents</h1>
+<p class="s09d4746">How THOR Swap executes a swap through NEAR Intents: solvers quote via the Message Bus, the Verifier settles balances, and a bridge delivers the output.</p>      <p class="s65e8bee"><span>By Blockchain Today Editorial</span><time datetime="2026-12-06T09:37:42+00:00">Dec 6, 2026 · 09:37 UTC</time><span>4 min read</span></p>
+    </header>
+<img fetchpriority="high" class="s4b290c8 se05b9c5" src="/assets/covers/settlement-then-delivery-how-thor-swap-uses-near-intents.jpg" alt="Settlement, Then Delivery: How THOR Swap Uses NEAR Intents" width="1200" height="630">    <div class="sf9a9063"><p>A THOR Swap route executed through NEAR Intents clears in three moves: solvers quote it, the Verifier contract settles it, and a bridge delivers it. Settlement and delivery are different functions, so knowing which leg failed is most of the diagnosis when a swap doesn't complete.</p>
+<p>NEAR Intents turns a cross-chain swap into an intent market. You state the outcome you want; market makers price it; a NEAR contract records the result. That is the useful comparison with a fixed bridge route: the accounting is separated from the transfer, and each leg can be inspected independently.</p>
+<p>The execution path has three parts:</p>
+<ul>
+<li>Quotes arrive as signed prices from market makers through the Message Bus.</li>
+<li>Settlement updates credited balances in the Verifier contract after a match.</li>
+<li>Delivery moves the output to the destination chain through a token bridge.</li>
+</ul>
+<p>Quote and settlement are NEAR Intents accounting. Delivery is the external dependency. To see which route terms are actually available for the pair you're trading, open <a href="https://thorswap.us" rel="noopener">thorswap.us</a> and compare the THOR Swap routes side by side before moving funds; the interface presents the route, while the Verifier and the bridge execute it.</p>
+<p>Because every NEAR Intents route settles through the same Verifier contract, the route differences concentrate in the solver's price and the bridge used for delivery. Two routes for the same Ethereum-to-Arbitrum USDC swap can have different output amounts even when the matching accounting is identical.</p>
+<h2>How THOR Swap routes get priced</h2>
+<p>The pricing leg of a THOR Swap route runs through the Message Bus, where market makers submit signed quotes for the intents they can fill. For an Ethereum-to-Arbitrum USDC swap, the request carries four items: the input amount, the destination chain, the recipient address, and the output terms.</p>
+<p>Solvers respond with a price for those terms; the accepted quote fixes the output amount on the destination chain. Market makers return those signed quotes through the Message Bus, as the NEAR Intents market-maker documentation describes.</p>
+<p>Before a quote can settle, the source amount has to be funded and recorded. On Ethereum, that means the USDC is in a position where intents.near can credit it to the solver's balance after a match. This funding step is why a route has an accepted source amount, not just an intention.</p>
+<h2>The Verifier settles the matched exchange</h2>
+<p>The settlement leg of a NEAR Intents swap is the Verifier contract, and it moves only credited balances. When a quote is accepted, the Verifier updates those balances for the matched intent. If the terms are not met, the state does not change.</p>
+<p>The key distinction is this: atomic execution lives in the Verifier's balance updates. The contract can guarantee that a match settles exactly once, with no partial credit. It cannot guarantee that the bridge relay completes. intents.near records deposited balances, and withdrawals to external chains use token bridges, per the Verifier contract documentation.</p>
+<h2>Bridge infrastructure delivers the destination withdrawal</h2>
+<p>The delivery leg of a THOR Swap route is a token bridge, not the Verifier contract. Once settlement records the matched exchange, a separate bridge leg moves the output from the source-chain representation to Arbitrum. That leg has its own validators, relayers, and trust assumptions, so it can stall or hold a payout after the Verifier has already settled.</p>
+<p>The trade-off is visible: NEAR Intents gives you a transparent matching market, but the final delivery depends on infrastructure outside the contract. This is why a settled route can still feel incomplete; the Verifier record and the bridge record are two different facts.</p>
+<p>If a THOR Swap route stalls, separate those records. You can look up that transaction on explorer.near-intents.org and see whether the Verifier balance changed and whether a withdrawal event followed. If the Verifier record is clean and the bridge record is not, the problem is delivery, not matching.</p>
+<p>The signal to watch is how explicitly a route displays its bridge leg. A route that names the bridge makes the delivery dependency visible; one that only shows the destination amount hides it. On a swap interface, that visibility turns a cross-chain swap from a bet into a checkable operation.</p>
+<p>With that split in mind, the next route you inspect is easier to judge: check the quote on the Message Bus, the settlement on intents.near, and the payout on the bridge record. The aggregator presents the routes; NEAR Intents and its bridge dependencies execute them. Once you know which leg you are looking at, you can tell where a stalled route actually stands.</p></div>
+  </article>
+  <aside class="see7e92e" aria-labelledby="related-head">
+    <h2 class="sf23ebae" id="related-head">Related coverage</h2>
+    <ul class="s129aec6">
+<li class="s3d62fab"><a href="/what-is-an-associated-token-account-on-solana-the-receiving-address/">What Is an Associated Token Account on Solana? The Receiving Address</a></li><li class="s3d62fab"><a href="/crypto-sent-to-the-wrong-network-recovery-when-the-address-is-yours/">Crypto Sent to the Wrong Network: Recovery When the Address Is Yours</a></li><li class="s3d62fab"><a href="/why-is-my-shiba-swap-transaction-pending-check-the-gas-and-nonce/">Why Is My Shiba Swap Transaction Pending? Check the Gas and Nonce</a></li><li class="s3d62fab"><a href="/fermi-swap-vs-dodo-token-pricing-for-ethereum-swaps/">Fermi Swap vs DODO Token Pricing for Ethereum Swaps</a></li>    </ul>
+  </aside>
+</div>
+</main>
+
+<footer class="s5a68ed8">
+  <div class="se14e8d7 s4440258">
+    <p class="sfdf0dff">Blockchain Today</p>
+    <nav class="se7b795c" aria-label="Site">
+      <ul>
+<li><a href="/">Home</a></li><li><a href="/privacy/">Privacy &amp; terms</a></li><li><a href="/archive/">All articles</a></li><li><a href="/about/">About</a></li><li><a href="/editorial-standards/">Editorial standards</a></li>      </ul>
+    </nav>
+    <p class="s41adf71">Independent crypto coverage, for information only.</p>
+    <p class="s348afa8">© 2026 Blockchain Today</p>
+  </div>
+</footer>
+</body>
+</html>
